@@ -1,4 +1,4 @@
-location = "westus2"
+location = "west us 2"
 
 tags = {
     Enviroment = "Desarrollo"
