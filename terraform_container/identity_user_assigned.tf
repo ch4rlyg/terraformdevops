@@ -14,7 +14,7 @@ resource "azurerm_role_assignment" "identity_kv_secrets" {
 }
 
 resource "azurerm_role_assignment" "identity_acr_pull" {
-  scope                = data.azurerm_container_registry.acr-01.id
+  scope                = azurerm_container_registry.acr-01.id
   role_definition_name = "AcrPull"
   principal_id         = azurerm_user_assigned_identity.identity_01.principal_id
 }

@@ -6,10 +6,18 @@ resource "azurerm_container_app_environment" "cae_01" {
 
 resource "azurerm_container_app" "aca_01" {
   name                         = var.aca_01_name
-  container_app_environment_id = resource.azurerm_container_app_environment.cae_01.id
+  container_app_environment_id = azurerm_container_app_environment.cae_01.id
   resource_group_name          = azurerm_resource_group.rg_01.name
   revision_mode                = "Single"
   #workload_profile_name        = "Consumption"
+  identity {
+    type         = "UserAssigned"
+    identity_ids = [azurerm_user_assigned_identity.identity_01.id]
+  }
+  registry {
+    server   = azurerm_container_registry.acr-01.login_server
+    identity = azurerm_user_assigned_identity.identity_01.id
+  }
   template {
     min_replicas = 1
     container {
@@ -41,10 +49,18 @@ resource "azurerm_container_app" "aca_01" {
 
 resource "azurerm_container_app" "aca_02" {
   name                         = var.aca_02_name
-  container_app_environment_id = resource.azurerm_container_app_environment.cae_01.id
+  container_app_environment_id = azurerm_container_app_environment.cae_01.id
   resource_group_name          = azurerm_resource_group.rg_01.name
   revision_mode                = "Single"
   #workload_profile_name        = "Consumption"
+  identity {
+    type         = "UserAssigned"
+    identity_ids = [azurerm_user_assigned_identity.identity_01.id]
+  }
+  registry {
+    server   = azurerm_container_registry.acr-01.login_server
+    identity = azurerm_user_assigned_identity.identity_01.id
+  }
   template {
     min_replicas = 1
     container {

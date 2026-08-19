@@ -1,4 +1,4 @@
-location = "west us 2"
+location = "West US 2"
 
 tags = {
     Enviroment = "Desarrollo"
@@ -19,3 +19,15 @@ aca_02_name = "ca-jmendoza-dev-westus2-002"
 
 //Storage account
 st_01_name = "stjmendozawestus201"
+
+//identity 
+
+identity_01_name = "id-jmendoza3-dev-westus2-001"
+
+//Keyvault
+
+kv_01_name = "kvjmendoza3devwestus2001"
+
+//Container Registry
+
+acr_01_name = "acrjmendozawestus2dev001"

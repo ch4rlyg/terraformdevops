@@ -44,3 +44,22 @@ variable "aca_02_name" {
   description = "El nombre del aca 01"
   type        = string
 }
+
+variable "identity_01_name" {
+  description = "El nombre del identity 01"
+  type        = string
+}
+
+// KeyVault
+
+variable "kv_01_name" {
+  description = "El nombre del keyvault 01"
+  type        = string
+}
+
+// Container Registry
+
+variable "acr_01_name" {
+  description = "El nombre del container registry 01"
+  type        = string
+}
